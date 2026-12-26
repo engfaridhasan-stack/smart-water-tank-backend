@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'channels',             
     'water_tank',
+    'kisti_switch',
 ]
 
 MIDDLEWARE = [
