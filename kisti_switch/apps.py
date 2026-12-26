@@ -7,7 +7,7 @@ class KistiSwitchConfig(AppConfig):
     name = 'kisti_switch'
 
     def ready(self):
-        # runserver-এর reloader-এ যেন দুবার চালু না হয়, তাই RUN_MAIN চেক করা হচ্ছে
-        if os.environ.get('RUN_MAIN') == 'true':
+        # লোকাল runserver-এ reloader-এর প্রথম প্রসেস বাদ দিতে, আর Render/Daphne-তে চালু রাখতে
+        if os.environ.get('RUN_MAIN') == 'true' or os.environ.get('RENDER') or os.environ.get('PORT'):
             from .mqtt_handler import start_kisti_mqtt
             start_kisti_mqtt()
